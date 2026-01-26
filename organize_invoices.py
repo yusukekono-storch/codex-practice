@@ -29,6 +29,27 @@ DOWNLOADS_FOLDER = Path(r"C:\Users\yusuk\Downloads")
 OUTPUT_FOLDER = Path(r"C:\Users\yusuk\Downloads\請求書")
 
 
+def sanitize_folder_name(name):
+    """会社名をWindowsで安全なフォルダ名に正規化する"""
+    if not name:
+        return None
+
+    # 改行・制御文字をスペースに置換
+    name = re.sub(r'[\r\n\t\x00-\x1f\x7f]', ' ', name)
+
+    # Windowsの禁止文字を除去
+    name = re.sub(r'[<>:"/\\|?*]', '', name)
+
+    # 連続する空白を1つにまとめる
+    name = re.sub(r'\s+', ' ', name)
+
+    # 前後の空白をトリム
+    name = name.strip()
+
+    # 空文字列になった場合はNoneを返す
+    return name if name else None
+
+
 def extract_company_name(pdf_path):
     """PDFから会社名（メーカー名）を抽出する"""
     try:
@@ -57,8 +78,8 @@ def extract_company_name(pdf_path):
                 if matches:
                     # 最初に見つかった会社名を返す（通常は発行元）
                     company = matches[0].strip()
-                    # ファイル名に使えない文字を除去
-                    company = re.sub(r'[\\/:*?"<>|]', '', company)
+                    # Windowsで安全なフォルダ名に正規化
+                    company = sanitize_folder_name(company)
                     return company
 
             return None
