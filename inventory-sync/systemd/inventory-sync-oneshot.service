@@ -1,0 +1,18 @@
+[Unit]
+Description=RMS Inventory Sync (One-shot)
+After=network.target
+
+[Service]
+Type=oneshot
+User=YOUR_USERNAME
+Group=YOUR_USERNAME
+WorkingDirectory=/path/to/inventory-sync
+ExecStart=/path/to/venv/bin/python src/main.py --run-once
+
+# Environment
+Environment="DISPLAY=:0"
+EnvironmentFile=/path/to/inventory-sync/.env
+
+# Logging
+StandardOutput=append:/path/to/inventory-sync/logs/service.log
+StandardError=append:/path/to/inventory-sync/logs/service_error.log

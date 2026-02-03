@@ -1,0 +1,14 @@
+# RMS Inventory Sync - Cron Job Configuration
+# Add this to your crontab with: crontab -e
+# Or copy to /etc/cron.d/inventory-sync
+
+# Run at 7:00 AM every day (Japan Standard Time)
+# Make sure your server timezone is set to JST, or adjust accordingly
+
+# Format: minute hour day month weekday command
+
+# Option 1: Direct Python execution
+0 7 * * * cd /path/to/inventory-sync && /path/to/venv/bin/python src/main.py --run-once >> /path/to/inventory-sync/logs/cron.log 2>&1
+
+# Option 2: Using the shell script wrapper
+# 0 7 * * * /path/to/inventory-sync/scripts/run_sync.sh >> /path/to/inventory-sync/logs/cron.log 2>&1
